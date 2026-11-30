@@ -3,10 +3,10 @@
     {
       "label": "EU-1",
       "slug": "eu-1",
-      "status": "down",
-      "since": "2026-11-30T19:43:12.730Z",
-      "issue": 13,
-      "checkedAt": "2026-11-30T19:49:40.767Z"
+      "status": "up",
+      "since": "2026-11-30T19:56:02.714Z",
+      "issue": null,
+      "checkedAt": "2026-11-30T19:56:02.714Z"
     }
   ]
 }
