@@ -70,7 +70,7 @@ const touches = (incident, label, date) => {
   return incident.installs.includes(label) && from <= date && date <= to;
 };
 
-// The probe rewrites data/heartbeat.json on every run, even when nothing else changed, so its
+// The probe rewrites heartbeat.json on every run, even when nothing else changed, so its
 // time is the newest proof the probe is alive. A missing or unreadable time counts as stalled.
 export function heartbeat(checkedAt, now) {
   const time = Date.parse(checkedAt ?? "");
