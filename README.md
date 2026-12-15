@@ -17,7 +17,10 @@ repository secret.
   - The first failed probe opens an issue labelled `incident` and the install's slug (`eu-1`).
     The issue is authored by `github-actions[bot]`, so it notifies the owner.
   - Recovery comments on that issue and closes it.
-- **Data, on `gh-pages` under `data/`.** `main` holds only code.
+- **Data, on the `status-data` branch.** `main` holds only code and `gh-pages` only the page.
+  The data stays off `gh-pages` because every push to the Pages branch starts a Pages build, and
+  the probe commits on every run. The page reads the files from `raw.githubusercontent.com`,
+  which caches them for at most five minutes.
   - `status.json` holds each install's current state.
   - `uptime/<slug>.json` holds 90 days of minutes down per day.
   - `incidents.json` holds the last 90 days of `incident` issues and their comments, so the
@@ -39,8 +42,8 @@ repository secret.
   `cert-expiry`, never a second one for the same install while one is open. Close it once the
   certificate is renewed.
 - **The page** is `site/`: static HTML, CSS and JavaScript with no framework, no CDN and no
-  external fonts. It reads `data/*.json`. A push to `main` touching `site/` publishes it to
-  `gh-pages` (`.github/workflows/site.yml`), leaving `data/` and `CNAME` alone.
+  external fonts. It reads the JSON files on `status-data`. A push to `main` touching `site/`
+  publishes it to `gh-pages` (`.github/workflows/site.yml`), leaving `CNAME` alone.
 
 Every workflow uses only its own `GITHUB_TOKEN`, with the permissions its job needs. Every
 action is pinned by commit SHA.
@@ -61,7 +64,7 @@ Edit the one repository secret `INSTALLS`, a JSON map of label to bare hostname:
   map. Paste the whole map each time.
 
 The next probe run adds the install to the page. Removing an install is the same edit. Its
-history stays in `data/` but is no longer shown.
+history stays on `status-data` but is no longer shown.
 
 ## Post an incident update
 

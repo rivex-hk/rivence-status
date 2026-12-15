@@ -19,8 +19,13 @@ const el = (tag, props = {}, children = []) => {
   return node;
 };
 
+// The probe commits its data to the status-data branch, not to gh-pages, so a probe run never
+// triggers a Pages build. raw.githubusercontent.com caches for at most five minutes.
+const DATA =
+  "https://raw.githubusercontent.com/rivex-hk/rivence-status/status-data/";
+
 const getJson = async (path) => {
-  const response = await fetch(path, { cache: "no-store" });
+  const response = await fetch(DATA + path, { cache: "no-store" });
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return response.json();
 };
@@ -192,14 +197,14 @@ async function render() {
   const incidentDays = document.getElementById("incident-days");
   try {
     const [status, beat, { incidents }] = await Promise.all([
-      getJson("data/status.json"),
-      getJson("data/heartbeat.json").catch(() => ({})),
-      getJson("data/incidents.json").catch(() => ({ incidents: [] })),
+      getJson("status.json"),
+      getJson("heartbeat.json").catch(() => ({})),
+      getJson("incidents.json").catch(() => ({ incidents: [] })),
     ]);
     const today = dayOf(Date.now());
     const uptimes = await Promise.all(
       status.installs.map((install) =>
-        getJson(`data/uptime/${install.slug}.json`).catch(() => ({ days: [] })),
+        getJson(`uptime/${install.slug}.json`).catch(() => ({ days: [] })),
       ),
     );
     const pulse = heartbeat(beat.checkedAt, Date.now());

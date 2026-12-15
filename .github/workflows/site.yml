@@ -1,5 +1,5 @@
-# Publishes site/ to gh-pages. data/ belongs to the probe and CNAME to the Pages setup, so both
-# are left as they are; everything else on gh-pages is replaced by site/.
+# Publishes site/ to gh-pages. CNAME belongs to the Pages setup and is left as it is; everything
+# else on gh-pages is replaced by site/. The probe's data lives on the status-data branch.
 name: Site
 on:
   push:
@@ -29,9 +29,9 @@ jobs:
         with:
           ref: gh-pages
           path: pages
-      - name: Replace the page, keeping data/ and CNAME
+      - name: Replace the page, keeping CNAME
         run: |
-          find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name data ! -name CNAME -exec rm -rf {} +
+          find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name CNAME -exec rm -rf {} +
           cp -r code/site/. pages/
       - name: Commit the page if it changed
-        run: bash code/scripts/push-pages.sh pages "Publish the status page" .
+        run: bash code/scripts/push-branch.sh pages gh-pages "Publish the status page" .
